@@ -80,7 +80,7 @@ python -m pip install -r requirements.txt
 python app.py
 ```
 
-浏览器访问 **http://127.0.0.1:5000**。Flask 自带服务器用于本地演示。
+浏览器访问 [http://127.0.0.1:5000](http://127.0.0.1:5000)。Flask 自带服务器用于本地演示。
 
 | 路径 | 页面 |
 | --- | --- |
