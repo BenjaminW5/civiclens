@@ -1,0 +1,947 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+
+  <title>CivicLens · 社会透镜</title>
+  <meta content="" name="description">
+  <meta content="" name="keywords">
+
+  <script src="../static/js/echarts.min.js"></script>
+  <script src="../static/js/jquery-3.2.1.js"></script>
+
+  <!-- Favicons -->
+  <link href="/static/assets/favicon.ico" rel="icon">
+  <link href="/static/assets/favicon.ico" rel="apple-touch-icon">
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.gstatic.com" rel="preconnect">
+  <link href="https://fonts.googleapis.com/css?family=Open+Sans:300,300i,400,400i,600,600i,700,700i|Nunito:300,300i,400,400i,600,600i,700,700i|Poppins:300,300i,400,400i,500,500i,600,600i,700,700i" rel="stylesheet">
+
+  <!-- Vendor CSS Files -->
+  <link href="../static/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+  <link href="../static/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
+  <link href="../static/vendor/boxicons/css/boxicons.min.css" rel="stylesheet">
+  <link href="../static/vendor/quill/quill.snow.css" rel="stylesheet">
+  <link href="../static/vendor/quill/quill.bubble.css" rel="stylesheet">
+  <link href="../static/vendor/remixicon/remixicon.css" rel="stylesheet">
+  <link href="../static/vendor/simple-datatables/style.css" rel="stylesheet">
+
+  <!-- Template Main CSS File -->
+  <link href="../static/css/style.css" rel="stylesheet">
+
+  <!-- =======================================================
+  * Template Name: NiceAdmin - v2.2.2
+  * Template URL: https://bootstrapmade.com/nice-admin-bootstrap-admin-html-template/
+  * Author: BootstrapMade.com
+  * License: https://bootstrapmade.com/license/
+  ======================================================== -->
+</head>
+
+<body>
+
+  <!-- ======= Header ======= -->
+  <header id="header" class="header fixed-top d-flex align-items-center">
+
+    <div class="d-flex align-items-center justify-content-between">
+      <a href="/index" class="logo d-flex align-items-center">
+        <img src="/static/img/civiclens.svg" alt="">
+        <span class="d-none d-lg-block">CivicLens</span>
+      </a>
+      <i class="bi bi-list toggle-sidebar-btn"></i>
+    </div><!-- End Logo -->
+
+    <div class="search-bar">
+      <form class="search-form d-flex align-items-center" method="POST" action="#">
+        <input type="text" name="query" placeholder="Search" title="Enter search keyword">
+        <button type="submit" title="Search"><i class="bi bi-search"></i></button>
+      </form>
+    </div><!-- End Search Bar -->
+
+    <nav class="header-nav ms-auto">
+      <ul class="d-flex align-items-center">
+
+        <li class="nav-item d-block d-lg-none">
+          <a class="nav-link nav-icon search-bar-toggle " href="#">
+            <i class="bi bi-search"></i>
+          </a>
+        </li><!-- End Search Icon-->
+
+
+        <li class="nav-item dropdown pe-3">
+
+          <a class="nav-link nav-profile d-flex align-items-center pe-0" href="#" data-bs-toggle="dropdown">
+            <img src="../static/img/profile-img.jpg" alt="Profile" class="rounded-circle">
+            <span class="d-none d-md-block dropdown-toggle ps-2">CivicLens</span>
+          </a><!-- End Profile Iamge Icon -->
+
+
+        </li><!-- End Profile Nav -->
+
+      </ul>
+    </nav><!-- End Icons Navigation -->
+
+  </header><!-- End Header -->
+
+  <!-- ======= Sidebar ======= -->
+  <aside id="sidebar" class="sidebar">
+
+    <ul class="sidebar-nav" id="sidebar-nav">
+
+      <li class="nav-item">
+        <a class="nav-link" href="index">
+          <i class="bi bi-grid"></i>
+          <span>人口</span>
+        </a>
+      </li><!-- End Dashboard Nav -->
+    </ul>
+
+    <ul class="sidebar-nav" id="sidebar-nav">
+          <li class="nav-item">
+            <a href="tables-data" class="nav-link">
+              <i class="bi bi-circle"></i><span>  教育</span>
+            </a>
+          </li>
+      </ul>
+        <!-- End Tables Nav -->
+
+
+      <ul class="sidebar-nav" id="sidebar-nav">
+          <li class="nav-item">
+            <a href="charts-echarts" class="nav-link">
+              <i class="bi bi-circle"></i><span>  经济</span>
+            </a>
+          </li>
+        </ul>
+      <!-- End Charts Nav -->
+
+
+    </ul>
+
+  </aside><!-- End Sidebar-->
+
+  <main id="main" class="main">
+
+    <div class="pagetitle">
+      <h1>教育</h1>
+      <nav>
+        <ol class="breadcrumb">
+          <li class="breadcrumb-item"><a href="/index">Home</a></li>
+          <li class="breadcrumb-item active">教育</li>
+        </ol>
+      </nav>
+    </div><!-- End Page Title -->
+
+    <section class="section">
+      <div class="row">
+
+        <div class="col-lg-6">
+          <div class="card">
+            <div class="card-body">
+              <h5 class="card-title">science and engineer从业人数年龄分布</h5>
+
+              <!-- Chart -->
+              <div id="pie" style="min-height: 400px" class="echart"  ></div>
+                <script type="text/javascript">
+      // 基于准备好的dom，初始化echarts实例
+      var myChart = echarts.init(document.getElementById('pie'));
+
+      var chartDom = document.getElementById('pie');
+var myChart = echarts.init(chartDom);
+var option;
+
+option = {
+  tooltip: {
+    trigger: 'item'
+  },
+  legend: {
+    top: '5%',
+    left: 'center'
+  },
+  series: [
+    {
+      name: 'Access From',
+      type: 'pie',
+      radius: ['40%', '70%'],
+      avoidLabelOverlap: false,
+      itemStyle: {
+        borderRadius: 10,
+        borderColor: '#fff',
+        borderWidth: 2
+      },
+      label: {
+        show: false,
+        position: 'center'
+      },
+      emphasis: {
+        label: {
+          show: true,
+          fontSize: 40,
+          fontWeight: 'bold'
+        }
+      },
+      labelLine: {
+        show: false
+      },
+      data: [
+        { value: 26652475, name: '25-39岁' },
+        { value: 36291562, name: '40-64岁' },
+        { value: 16959426, name: '65岁及以上' }
+      ]
+    }
+  ]
+};
+
+option && myChart.setOption(option);
+    </script>
+
+              <!-- End Line Chart -->
+
+            </div>
+          </div>
+        </div>
+
+        <div class="col-lg-6">
+          <div class="card">
+            <div class="card-body">
+              <h5 class="card-title">专业分布</h5>
+
+              <!-- Bar Chart -->
+              <div id="barChart" style="min-height: 400px;" class="echart"></div>
+                <script type="text/javascript">
+      // 基于准备好的dom，初始化echarts实例
+      var myChart = echarts.init(document.getElementById('barChart'));
+
+      var chartDom = document.getElementById('barChart');
+var myChart = echarts.init(chartDom);
+var option;
+
+const datas = [40, 40, 40, 40, 40];
+let i = -1;
+option = {
+  title: {
+    text: '专业分布',
+    x: 'center',
+    y: 'center',
+    textStyle: {
+      fontSize: 12,
+      rich: {
+        a: {
+          color: '#0066FF',
+          fontSize: 18,
+          align: 'center'
+        },
+        b: {
+          color: '#00BBFF',
+          fontSize: 12,
+          height: 16,
+          align: 'center'
+        }
+      }
+    }
+  },
+  grid: {
+    top: '10%'
+  },
+  tooltip: {
+    show: false,
+    trigger: 'item'
+  },
+  radar: {
+    name: {
+      // (圆外的标签)雷达图每个指示器名称的配置项。
+      formatter: (a, b) => {
+        i += 1;
+        return '{a|' + datas[i] + '%}\n{b|' + a + '}';
+      },
+      textStyle: {
+        fontSize: 15,
+        color: '#000',
+        rich: {
+          a: {
+            color: '#00BBFF',
+            fontSize: 18,
+            align: 'center'
+          },
+          b: {
+            color: '#9999FF',
+            fontSize: 12,
+            height: 16,
+            align: 'center'
+          }
+        }
+      }
+    },
+
+    radius: '70%',
+    splitArea: {
+      areaStyle: {
+        color: ['transparent']
+      }
+    },
+    axisLine: {
+      show: false,
+      lineStyle: {
+        color: '#000'
+      }
+    },
+    splitLine: {
+      show: false,
+      lineStyle: {
+        color: '#000'
+      }
+    },
+    indicator: [
+      {
+        name: 'Science and Engineering',
+        max: 40
+      },
+      {
+        name: 'Science and Engineering Related Fields',
+        max: 40
+      },
+      {
+        name: 'Business',
+        max: 40
+      },
+      {
+        name: 'Education',
+        max: 40
+      },
+      {
+        name: 'Arts, Humanities and Others',
+        max: 40
+      }
+    ]
+  },
+  series: [
+    {
+      type: 'radar',
+      name: '专业占比',
+      symbol: 'circle',
+      symbolSize: 1,
+      areaStyle: {
+        normal: {
+          color: 'rgba(19, 173, 255, 0.1)'
+        }
+      },
+      lineStyle: {
+        normal: {
+          color: '#ccc',
+          width: 2,
+          type: 'solid'
+        }
+      },
+      data: [[40, 40, 40, 40, 40]]
+    },
+    {
+      type: 'radar',
+      name: '月度风险指数',
+      symbol: 'circle',
+      symbolSize: 1,
+      itemStyle: {
+        normal: {
+          color: '#ccc',
+          borderColor: '#ccc',
+          borderWidth: 1
+        }
+      },
+      areaStyle: {
+        normal: {
+          opacity: 1,
+          color: 'rgba(19, 173, 255, 0.1)'
+        }
+      },
+      lineStyle: {
+        normal: {
+          color: '#ccc',
+          width: 2,
+          type: 'solid'
+        }
+      },
+      data: [[20, 20, 20, 20, 20]]
+    },
+    {
+      type: 'radar',
+      symbolSize: 8,
+      symbol: 'circle',
+      data: [
+        {
+          value: [35.84, 9.75, 20.15, 11.19, 23.07],
+          name: '服务类型占比',
+          lineStyle: {
+            normal: {
+              color: '#5599FF',
+              width: 2,
+              type: 'solid'
+            }
+          },
+          label: {
+            show: true,
+            formatter: function (params) {
+              return params.value;
+            }
+          }
+        }
+      ]
+    }
+  ]
+};
+
+option && myChart.setOption(option);
+    </script>
+              <!-- End Bar Chart -->
+
+            </div>
+          </div>
+        </div>
+
+        <div class="col-lg-12">
+          <div class="card">
+            <div class="card-body">
+              <h5 class="card-title">学校财政</h5>
+
+              <!-- Area Chart -->
+              <div id="学校财政" style="min-height: 400px;width: 100%" class="echart"></div>
+                 <script type="text/javascript">
+      // 基于准备好的dom，初始化echarts实例
+      var myChart = echarts.init(document.getElementById('学校财政'));
+
+      // 指定图表的配置项和数据
+      var option = {
+  backgroundColor: '',
+  grid: {
+    left: 10,
+    top: '10%',
+    bottom: 20,
+    right: 40,
+    containLabel: true
+  },
+  tooltip: {
+    trigger: 'axis',
+    show: true,
+    backgroundColor: '#99BBFF',
+    borderColor: '#99BBFF',
+    borderWidth: 1,
+    formatter: '{b}: {c}',
+    extraCssText: 'box-shadow: 0 0 5px rgba(0, 0, 0, 1)'
+  },
+  title: {
+    text: '教育财政支出',
+    x: '4.5%',
+    top: '1%',
+    textStyle: {
+      color: '#f17a52'
+    }
+  },
+  xAxis: {
+    data: ['2012', '2013','2014','2015','2016','2017','2018','2019','2020','2021'],
+    boundaryGap: false,
+    axisLine: {
+      show: false
+    },
+    axisLabel: {
+      textStyle: {
+        color: '#293042'
+      }
+    },
+    axisTick: {
+      show: false
+    }
+  },
+  yAxis: {
+    ayisLine: {
+      show: false
+    },
+    axisLabel: {
+      textStyle: {
+        color: '#293042'
+      }
+    },
+    splitLine: {
+      show: true,
+      lineStyle: {
+        color: '#293042'
+      }
+    },
+    axisLine: {
+      lineStyle: {
+        color: '#293042'
+      }
+    }
+  },
+
+  series: [
+    {
+      type: 'bar',
+      name: 'line',
+      tooltip: {
+        show: false
+      },
+      animation: false,
+      barWidth: 1.4,
+      hoverAnimation: false,
+      data: [593464483,597882683,613717181,639322287,664838063,694280590,718763172,752313761,776664756,794685902],
+      itemStyle: {
+        normal: {
+          color: '#293042',
+          opacity: 0.6,
+          label: {
+            show: false
+          }
+        }
+      }
+    },
+    {
+      type: 'line',
+      name: 'line',
+      smooth: true,
+      symbolSize: 10,
+      animation: false,
+      lineWidth: 1.2,
+      hoverAnimation: false,
+      data: [593464483,597882683,613717181,639322287,664838063,694280590,718763172,752313761,776664756,794685902],
+      symbol: 'circle',
+      itemStyle: {
+        normal: {
+          color: '#f17a52',
+          shadowBlur: 40,
+          label: {
+            show: true,
+            position: 'top',
+            textStyle: {
+              color: '#f17a52'
+            }
+          }
+        }
+      },
+      areaStyle: {
+        normal: {
+          color: '#f17a52',
+          opacity: 0.08
+        }
+      }
+    }
+  ]
+};
+myChart.setOption(option);
+    </script>
+
+              <!-- End Area Chart -->
+
+            </div>
+          </div>
+        </div>
+
+        <div class="col-lg-12">
+          <div class="card">
+            <div class="card-body">
+              <h5 class="card-title">不同年龄学历分布占比</h5>
+
+
+              <div id="不同年龄学历分布占比" style="min-height: 500px;" class="echart"></div>
+                <script type="text/javascript">
+      // 基于准备好的dom，初始化echarts实例
+      var myChart = echarts.init(document.getElementById('不同年龄学历分布占比'));
+      var app = {};
+
+var chartDom = document.getElementById('不同年龄学历分布占比');
+var myChart = echarts.init(chartDom);
+var option;
+
+      // 指定图表的配置项和数据
+      const posList = [
+  'left',
+  'right',
+  'top',
+  'bottom',
+  'inside',
+  'insideTop',
+  'insideLeft',
+  'insideRight',
+  'insideBottom',
+  'insideTopLeft',
+  'insideTopRight',
+  'insideBottomLeft',
+  'insideBottomRight'
+];
+app.configParameters = {
+  rotate: {
+    min: -90,
+    max: 90
+  },
+  align: {
+    options: {
+      left: 'left',
+      center: 'center',
+      right: 'right'
+    }
+  },
+  verticalAlign: {
+    options: {
+      top: 'top',
+      middle: 'middle',
+      bottom: 'bottom'
+    }
+  },
+  position: {
+    options: posList.reduce(function (map, pos) {
+      map[pos] = pos;
+      return map;
+    }, {})
+  },
+  distance: {
+    min: 0,
+    max: 100
+  }
+};
+app.config = {
+  rotate: 90,
+  align: 'left',
+  verticalAlign: 'middle',
+  position: 'insideBottom',
+  distance: 15,
+  onChange: function () {
+    const labelOption = {
+      rotate: app.config.rotate,
+      align: app.config.align,
+      verticalAlign: app.config.verticalAlign,
+      position: app.config.position,
+      distance: app.config.distance
+    };
+    myChart.setOption({
+      series: [
+        {
+          label: labelOption
+        },
+        {
+          label: labelOption
+        },
+        {
+          label: labelOption
+        },
+        {
+          label: labelOption
+        }
+      ]
+    });
+  }
+};
+const labelOption = {
+  show: true,
+  position: app.config.position,
+  distance: app.config.distance,
+  align: app.config.align,
+  verticalAlign: app.config.verticalAlign,
+  rotate: app.config.rotate,
+  fontSize: 16,
+  rich: {
+    name: {}
+  }
+};
+option = {
+  tooltip: {
+    trigger: 'axis',
+    axisPointer: {
+      type: 'shadow'
+    }
+  },
+  legend: {
+    data: ['Bachelor degree or higher', 'High school graduate or higher']
+  },
+  toolbox: {
+    show: true,
+    orient: 'vertical',
+    left: 'right',
+    top: 'center',
+    feature: {
+      //mark: { show: true },
+      dataView: { show: true, readOnly: false },
+      magicType: { show: true, type: ['line', 'bar', 'stack'] },
+      restore: { show: true },
+      saveAsImage: { show: true }
+    }
+  },
+  xAxis: [
+    {
+      type: 'category',
+      axisTick: { show: false },
+      data: ['18岁-24岁','25岁-34岁','35岁-44岁','45岁-64岁','65岁及以上']
+    }
+  ],
+  yAxis: [
+    {
+      type: 'value'
+    }
+  ],
+  series: [
+    {
+      name: 'Bachelor degree or higher',
+      type: 'bar',
+      barGap: 0,
+      label: labelOption,
+      emphasis: {
+        focus: 'series'
+      },
+      data: [10.50,34.70,35.80,32.20,34.40]
+    },
+    {
+      name: 'High school graduate or higher',
+      type: 'bar',
+      label: labelOption,
+      emphasis: {
+        focus: 'series'
+      },
+      data: [38.20,91.20,88.40,87.70,87.80]
+    }
+  ]
+};
+    myChart.setOption(option);
+    </script>
+
+              <!-- End Vertical Bar Chart -->
+
+            </div>
+          </div>
+        </div>
+
+        <div class="col-lg-12">
+          <div class="card">
+            <div class="card-body">
+              <h5 class="card-title">各专业年龄分布</h5>
+
+
+              <div id="各专业年龄分布" style="height: 400px; " class="echart"></div>
+
+                <script type="text/javascript">
+      // 基于准备好的dom，初始化echarts实例
+      var myChart = echarts.init(document.getElementById('各专业年龄分布'));
+
+      // 指定图表的配置项和数据
+      var option = {
+  tooltip: {
+    trigger: 'axis',
+    axisPointer: {
+      // Use axis to trigger tooltip
+      type: 'shadow' // 'shadow' as default; can also be 'line' or 'shadow'
+    }
+
+  },
+  legend: {},
+  grid: {
+    left: '3%',
+    right: '4%',
+    bottom: '50%',
+    containLabel: true
+  },
+  xAxis: {
+    type: 'value'
+  },
+  yAxis: {
+    type: 'category',
+    data: ['Science and Engineering', 'Science and Engineering Related Fields','Business','Education','Arts, Humanities and Others']
+  },
+  title: {
+    text: '各专业年龄分布',
+    x: '15%',
+    top: '0.5%',
+    textStyle: {
+      color: '#f17a52'
+    }
+  },
+  series: [
+    {
+      name: '25-39岁',
+      color: '#f2d643',
+      type: 'bar',
+      stack: 'total',
+      label: {
+        show: true
+      },
+      emphasis: {
+        focus: 'series'
+      },
+      data: [10411308,2668825,5015802,1777402,6779148]
+    },
+    {
+      name: '40-64岁',
+      color: '#ebdba4',
+      type: 'bar',
+      stack: 'total',
+      label: {
+        show: true
+      },
+      emphasis: {
+        focus: 'series'
+      },
+      data: [12755221,3511052,8270566,3600467,8154256]
+    },
+    {
+      name: '65岁及以上',
+      color: '#eb8146',
+      type: 'bar',
+      stack: 'total',
+      label: {
+        show: true
+      },
+      emphasis: {
+        focus: 'series'
+      },
+      data: [5471454,1608730,2817303,3563260,3498679]
+    }
+  ]
+};
+
+      // 使用刚指定的配置项和数据显示图表。
+      myChart.setOption(option);
+    </script>
+
+            </div>
+          </div>
+        </div>
+
+        <div class="col-lg-12">
+          <div class="card">
+            <div class="card-body">
+              <h5 class="card-title">学历和种族关系热力图</h5>
+
+              <!-- Area Chart -->
+              <div id="heartMap" style="min-height: 400px;width: 100%" class="echart"></div>
+                <script>
+    // 热力图
+    heatMap()
+
+    function heatMap() {
+        var heatMapChart = echarts.init(document.getElementById("heartMap"));
+        // x轴数据
+        var hours = ['White alone',
+        'White alone, not Hispanic or Latino',
+        'Black alone',
+        'American Indian or Alaska Native alone',
+        'Asian alone',
+        'Native Hawaiian and Other Pacific Islander alone',
+        'Some other race alone', 'Two or more races',
+        'Hispanic or Latino Origin'];
+        // y轴数据
+        var days = ['High school graduate or higher',
+            'Bachelor degree or higher'];
+
+        /*
+        数据解释：
+        [y轴，x轴，value]（注意第一个是y，第二个才是x！！！）
+        例如[0,1,1]表示坐标为(1,0)的点的值为1
+        因为y轴为一周，所以如果按天分，数据可以分为六行
+        x轴为一天，按小时分，可以分为24个小时
+        如下所示
+         */
+        var data = [[0, 0, 92.9], [0, 1, 93.4], [0, 2, 86.6], [0, 3, 75.7], [0, 4, 89.1], [0, 5, 87.3], [0, 6, 65.7], [0, 7, 79.4], [0, 8, 70.9]
+            , [1, 0, 37.6], [1, 1, 38.2], [1, 2, 21.6], [1, 3, 14.1], [1, 4, 58.2], [1, 5, 17.4], [1, 6, 13.9], [1, 7, 25.1], [1, 8, 17.8]];
+
+        data = data.map(function (item) {
+            return [item[1], item[0], item[2] || '-'];
+        });
+
+        var option = {
+            // 移到每个值上的文本提示框
+            tooltip: {
+                position: 'top'
+            },
+            // 关闭动画
+            animation: true,
+            // 直角坐标系内绘图网格
+            grid: {
+                height: '50%',
+                top: '10%'
+            },
+            xAxis: {
+
+
+                // 坐标轴类型，（value数值轴,category类目轴,time时间轴,log对数轴）
+                type: 'category',
+                data: ['White alone', 'White alone, not Hispanic or Latino','Black alone','American Indian or Alaska Native alone','Asian alone','Native Hawaiian and Other Pacific Islander alone','Some other race alone','Two or more races','Hispanic or Latino Origin'],
+                // 分隔区域
+                splitArea: {
+                    show: true
+                },
+                axisLabel: {
+                    rotate: 45
+                }
+
+            },
+            yAxis: {
+                axisLabel: {
+                    rotate: 45
+                },
+                type: 'category',
+                data: days,
+                splitArea: {
+                    show: true
+                }
+            },
+            // 视觉映射组件
+            visualMap: {
+                min: 0,
+                max: 100,
+                // grid 区域包含坐标轴的刻度标签
+                calculable: true,
+                orient: 'horizontal',
+                left: 'center',
+                bottom: '15%'
+            },
+            series: [{
+                name: 'Punch Card',
+                type: 'heatmap',
+                data: data,
+                label: {
+                    show: true
+                },
+                // 当鼠标移到某个值上强调显示的格式（通过visualMap可以明显的看出这个效果）
+                emphasis: {
+                    itemStyle: {
+                        // 图形阴影的模糊大小
+                        shadowBlur: 10,
+                        shadowColor: 'rgba(0, 0, 0, 0.5)'
+                    }
+                }
+            }]
+        };
+        heatMapChart.setOption(option);
+    }
+
+
+</script>
+
+              <!-- End Area Chart -->
+
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main><!-- End #main -->
+
+  <!-- ======= Footer ======= -->
+
+
+  <a href="#" class="back-to-top d-flex align-items-center justify-content-center"><i class="bi bi-arrow-up-short"></i></a>
+
+  <!-- Vendor JS Files -->
+  <script src="../static/vendor/apexcharts/apexcharts.min.js"></script>
+  <script src="../static/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+  <script src="../static/vendor/chart.js/chart.min.js"></script>
+  
+  <script src="../static/vendor/quill/quill.min.js"></script>
+  <script src="../static/vendor/simple-datatables/simple-datatables.js"></script>
+  
+  <script src="../static/vendor/php-email-form/validate.js"></script>
+
+  <!-- Template Main JS File -->
+  <script src="../static/js/main.js"></script>
+
+<footer style="padding:20px;text-align:center;font-size:12px">CivicLens · Personal portfolio edition · Original coursework: 翁嘉阳、吴代未（五公里路组）<br>Dashboard template: NiceAdmin by BootstrapMade · Historical demonstration data</footer>
+</body>
+
+</html>

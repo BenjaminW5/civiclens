@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>ECharts</title>
+    <!-- 引入刚刚下载的 ECharts 文件 -->
+    <script src="../static/js/echarts.min.js"></script>
+  </head>
+  <body>
+    <!-- 为 ECharts 准备一个定义了宽高的 DOM -->
+    <div id="main" style="width: 1200px;height:800px;"></div>
+    <script type="text/javascript">
+      // 基于准备好的dom，初始化echarts实例
+      var myChart = echarts.init(document.getElementById('main'));
+
+      var chartDom = document.getElementById('main');
+var myChart = echarts.init(chartDom);
+var option;
+
+const datas = [40, 40, 40, 40, 40];
+let i = -1;
+option = {
+  title: {
+    text: '专业分布',
+    x: 'center',
+    y: 'center',
+    textStyle: {
+      fontSize: 12,
+      rich: {
+        a: {
+          color: '#0066FF',
+          fontSize: 18,
+          align: 'center'
+        },
+        b: {
+          color: '#00BBFF',
+          fontSize: 12,
+          height: 16,
+          align: 'center'
+        }
+      }
+    }
+  },
+  grid: {
+    top: '10%'
+  },
+  tooltip: {
+    show: false,
+    trigger: 'item'
+  },
+  radar: {
+    name: {
+      // (圆外的标签)雷达图每个指示器名称的配置项。
+      formatter: (a, b) => {
+        i += 1;
+        return '{a|' + datas[i] + '%}\n{b|' + a + '}';
+      },
+      textStyle: {
+        fontSize: 15,
+        color: '#000',
+        rich: {
+          a: {
+            color: '#00BBFF',
+            fontSize: 18,
+            align: 'center'
+          },
+          b: {
+            color: '#9999FF',
+            fontSize: 12,
+            height: 16,
+            align: 'center'
+          }
+        }
+      }
+    },
+
+    radius: '70%',
+    splitArea: {
+      areaStyle: {
+        color: ['transparent']
+      }
+    },
+    axisLine: {
+      show: false,
+      lineStyle: {
+        color: '#000'
+      }
+    },
+    splitLine: {
+      show: false,
+      lineStyle: {
+        color: '#000'
+      }
+    },
+    indicator: [
+      {
+        name: 'Science and Engineering',
+        max: 40
+      },
+      {
+        name: 'Science and Engineering Related Fields',
+        max: 40
+      },
+      {
+        name: 'Business',
+        max: 40
+      },
+      {
+        name: 'Education',
+        max: 40
+      },
+      {
+        name: 'Arts, Humanities and Others',
+        max: 40
+      }
+    ]
+  },
+  series: [
+    {
+      type: 'radar',
+      name: '专业占比',
+      symbol: 'circle',
+      symbolSize: 1,
+      areaStyle: {
+        normal: {
+          color: 'rgba(19, 173, 255, 0.1)'
+        }
+      },
+      lineStyle: {
+        normal: {
+          color: '#ccc',
+          width: 2,
+          type: 'solid'
+        }
+      },
+      data: [[40, 40, 40, 40, 40]]
+    },
+    {
+      type: 'radar',
+      name: '月度风险指数',
+      symbol: 'circle',
+      symbolSize: 1,
+      itemStyle: {
+        normal: {
+          color: '#ccc',
+          borderColor: '#ccc',
+          borderWidth: 1
+        }
+      },
+      areaStyle: {
+        normal: {
+          opacity: 1,
+          color: 'rgba(19, 173, 255, 0.1)'
+        }
+      },
+      lineStyle: {
+        normal: {
+          color: '#ccc',
+          width: 2,
+          type: 'solid'
+        }
+      },
+      data: [[20, 20, 20, 20, 20]]
+    },
+    {
+      type: 'radar',
+      symbolSize: 8,
+      symbol: 'circle',
+      data: [
+        {
+          value: [35.84, 9.75, 20.15, 11.19, 23.07],
+          name: '服务类型占比',
+          lineStyle: {
+            normal: {
+              color: '#5599FF',
+              width: 2,
+              type: 'solid'
+            }
+          },
+          label: {
+            show: true,
+            formatter: function (params) {
+              return params.value;
+            }
+          }
+        }
+      ]
+    }
+  ]
+};
+      
+option && myChart.setOption(option);
+    </script>
+  </body>
+</html>
+

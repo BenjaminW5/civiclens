@@ -1,0 +1,75 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src="../static/js/echarts.min.js"></script>
+</head>
+
+<body>
+    <div id="main" style="width: 700px; height: 500px"></div>
+    <script type="text/javascript">
+        var myChart = echarts.init(document.getElementById("main"))
+        var option = {
+            title: {
+                    show: true,
+                    text: '各年龄段男女数量',
+                },
+            tooltip:{
+                trigger:'axis',
+                axisPointer:{type:'shadow'}
+                     },
+            legend:{
+                 data:['男','女']
+                    },
+
+            toolbox:{
+                show:true,
+                orient:'vertical',
+                x:'right',
+                y:'center',
+                feature:{
+                    mark:{show:true},
+                    dataView:{show:true,readOnly:false},
+                    magicType:{show:true,type:['line','bar','stack','tiled']},
+                    restore:{show:true},
+                    saveAsImage:{show:true}
+                }
+            },
+            yAxis:[
+                {
+                    type:'category',
+                    data:['<9岁','10-19岁','20-29岁','30-39岁','40-49岁','50-59岁', '60-69岁', '70-79岁', '>80岁']
+                }
+            ],
+            xAxis:[
+                {type:'value'}
+            ],
+            series:[
+            {
+                        name:'男',
+                        type:'bar',
+                        stack:'男性人数',
+                        data:[19837101, 22326539,22136963, 22917698, 20569582, 20857322, 19213661, 11624904, 4866933],
+                        color: '#66B2FF'
+                    },
+                    {
+                        name:'女',
+                        type:'bar',
+                        stack:'女性人数',
+                        data:[18834957, 21319041, 21346133, 22432385, 20574906, 21175222, 20812006,13674283, 7374109],
+                        color: '#FF9999',
+                    },
+
+            ],
+
+        };
+        myChart.setOption(option);
+     </script>
+</body>
+
+</html>

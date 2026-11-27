@@ -1,0 +1,66 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src="../static/js/echarts.min.js"></script>
+</head>
+
+<body>
+    <div id="main" style="width: 700px; height: 500px"></div>
+    <script type="text/javascript">
+        var myChart = echarts.init(document.getElementById("main"))
+        option = {
+
+          title: {
+              text: '美国各种族总人数'
+          },
+          tooltip: {
+            trigger: 'axis',
+            axisPointer: {
+              type: 'shadow'
+            }
+          },
+          grid: {
+            left: '3%',
+            right: '4%',
+            bottom: '3%',
+            containLabel: true
+          },
+          xAxis: [
+            {
+              type: 'category',
+              data: ['白人', '黑人或非裔美国人', '美洲印第安人和阿拉斯加原住民', '亚洲人', '夏威夷原住民和其他太平洋岛民', '其他'],
+              axisTick: {
+                alignWithLabel: true
+              },
+              axisLabel: {
+                  interval:0,
+                  rotate:40,
+              }
+            }
+          ],
+          yAxis: [
+            {
+              type: 'value'
+            }
+          ],
+          series: [
+            {
+              name: '人数（万人）',
+              type: 'bar',
+              barWidth: '60%',
+              data: [19172, 3994, 225, 1962, 62, 169],
+              color: '#66B2FF'
+            }
+          ]
+        };
+        myChart.setOption(option);
+     </script>
+</body>
+
+</html>

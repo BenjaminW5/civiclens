@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="400" viewBox="0 0 1440 400">
+<defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#0c1e34"/><stop offset="1" stop-color="#144b59"/></linearGradient></defs>
+<rect width="1440" height="400" rx="24" fill="url(#bg)"/>
+<g fill="none" stroke="#83e3d0" opacity=".12"><circle cx="1200" cy="200" r="260"/><circle cx="1200" cy="200" r="195"/><circle cx="1200" cy="200" r="130"/><path d="M900 0v400M1000 0v400M1100 0v400M1200 0v400M1300 0v400M1400 0v400M850 100h590M850 200h590M850 300h590"/></g>
+<text x="76" y="80" font-family="Arial,sans-serif" font-size="16" font-weight="700" letter-spacing="4" fill="#83e3d0">SOCIAL DATA · VISUAL EXPLORATION</text>
+<text x="72" y="185" font-family="Arial,sans-serif" font-size="88" font-weight="700" fill="#ffffff">CivicLens</text>
+<text x="78" y="240" font-family="Arial,Microsoft YaHei,sans-serif" font-size="30" fill="#c8e6e8">社会透镜 · A visual lens on American society</text>
+<g font-family="Arial,sans-serif" font-size="16" fill="#e8f7fa"><rect x="76" y="293" width="150" height="40" rx="20" fill="#23495e"/><text x="100" y="319">POPULATION</text><rect x="240" y="293" width="148" height="40" rx="20" fill="#23495e"/><text x="265" y="319">EDUCATION</text><rect x="402" y="293" width="140" height="40" rx="20" fill="#23495e"/><text x="432" y="319">ECONOMY</text></g>
+<g transform="translate(1080 102)" fill="none" stroke="#83e3d0" stroke-width="9"><circle cx="70" cy="70" r="70"/><path d="M121 121l72 72" stroke-linecap="round"/><path d="M35 93V66M70 93V32M105 93V50" stroke="#ffffff" stroke-width="12"/></g>
+</svg>

@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>本地人和外国人比例</title>
+    <script src="../static/js/echarts.min.js"></script>
+</head>
+<body>
+    <div id="app" style="width: 700px;height: 500px"></div>
+    <script>
+        var myCharts = echarts.init(document.querySelector('#app'))
+        // 需要设置给饼图的数据
+        var pieData = [
+            {
+                name: '本地人',
+                value: '28662'
+            },
+            {
+                name: '在国外出生',
+                value: '4527'
+            },
+            {
+                name: '国外出生美籍',
+                value: '2404'
+            },
+            {
+                name: '国外出生非美籍',
+                value: '2122'
+            }
+
+        ]
+        var option = {
+            title: {
+                    show: true,
+                    text: '本地人和外国人占总人口比例'
+                },
+            label: {//饼图文字的显示
+                    show: true, //默认  显示文字
+                    formatter: function (arg) {
+                    console.log(arg);
+                    return arg.name + arg.value + " 万人" +'\n'+ arg.percent + "%"
+                    }
+            },
+
+            series: [
+                {
+                    type: 'pie',
+                    data: pieData,
+                    radius: ['50%','80%']
+
+                }
+            ]
+        }
+        myCharts.setOption(option)
+    </script>
+</body>
+</html>

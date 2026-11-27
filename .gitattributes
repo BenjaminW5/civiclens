@@ -1,0 +1,2 @@
+# Preserve the supplied CSV bytes across Windows and Unix checkouts.
+data/*.csv -text

@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>ECharts</title>
+    <!-- 引入刚刚下载的 ECharts 文件 -->
+    <script src="../static/js/echarts.min.js"></script>
+  </head>
+  <body>
+    <!-- 为 ECharts 准备一个定义了宽高的 DOM -->
+    <div id="main" style="width: 1200px;height:800px;"></div>
+    <script type="text/javascript">
+      // 基于准备好的dom，初始化echarts实例
+      var myChart = echarts.init(document.getElementById('main'));
+
+      // 指定图表的配置项和数据
+      var option = {
+  backgroundColor: '',
+  grid: {
+    left: 10,
+    top: '10%',
+    bottom: 20,
+    right: 40,
+    containLabel: true
+  },
+  tooltip: {
+    trigger: 'axis',
+    show: true,
+    backgroundColor: '#99BBFF',
+    borderColor: '#99BBFF',
+    borderWidth: 1,
+    formatter: '{b}: {c}',
+    extraCssText: 'box-shadow: 0 0 5px rgba(0, 0, 0, 1)'
+  },
+  title: {
+    text: '教育财政支出',
+    x: '4.5%',
+    top: '1%',
+    textStyle: {
+      color: '#f17a52'
+    }
+  },
+  xAxis: {
+    data: ['2012', '2013','2014','2015','2016','2017','2018','2019','2020','2021'],
+    boundaryGap: false,
+    axisLine: {
+      show: false
+    },
+    axisLabel: {
+      textStyle: {
+        color: '#293042'
+      }
+    },
+    axisTick: {
+      show: false
+    }
+  },
+  yAxis: {
+    ayisLine: {
+      show: false
+    },
+    axisLabel: {
+      textStyle: {
+        color: '#293042'
+      }
+    },
+    splitLine: {
+      show: true,
+      lineStyle: {
+        color: '#293042'
+      }
+    },
+    axisLine: {
+      lineStyle: {
+        color: '#293042'
+      }
+    }
+  },
+
+  series: [
+    {
+      type: 'bar',
+      name: 'line',
+      tooltip: {
+        show: false
+      },
+      animation: false,
+      barWidth: 1.4,
+      hoverAnimation: false,
+      data: [593464483,597882683,613717181,639322287,664838063,694280590,718763172,752313761,776664756,794685902],
+      itemStyle: {
+        normal: {
+          color: '#293042',
+          opacity: 0.6,
+          label: {
+            show: false
+          }
+        }
+      }
+    },
+    {
+      type: 'line',
+      name: 'line',
+      smooth: true,
+      symbolSize: 10,
+      animation: false,
+      lineWidth: 1.2,
+      hoverAnimation: false,
+      data: [593464483,597882683,613717181,639322287,664838063,694280590,718763172,752313761,776664756,794685902],
+      symbol: 'circle',
+      itemStyle: {
+        normal: {
+          color: '#f17a52',
+          shadowBlur: 40,
+          label: {
+            show: true,
+            position: 'top',
+            textStyle: {
+              color: '#f17a52'
+            }
+          }
+        }
+      },
+      areaStyle: {
+        normal: {
+          color: '#f17a52',
+          opacity: 0.08
+        }
+      }
+    }
+  ]
+};
+myChart.setOption(option);
+    </script>
+  </body>
+</html>
