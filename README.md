@@ -107,14 +107,7 @@ civiclens/
 
 ## Data and limitations
 
-The supplied coursework materials reference the **2014 American Community Survey**. Some dashboard summaries and school-finance series may use other periods; the source files do not establish a consistent year or provenance for every displayed value. Treat the application as a historical visualization demonstration, rather than a current statistical reference.
+The supplied coursework materials reference the **2014 American Community Survey**. Some dashboard summaries and school-finance series may use other periods. Treat the application as a historical visualization demonstration, rather than a current statistical reference.
 
-There is no live data feed, automatic ETL pipeline, database integration, user authentication, or implemented global filtering. Template controls do not necessarily represent working analytical filters. Some fonts and icons use external services. This release does not claim to reproduce every chart from the CSV files or independently validate the original statistics.
+There is no live data feed, automatic ETL pipeline, database integration, user authentication, or implemented global filtering. Template controls do not necessarily represent working analytical filters. 
 
-## Project background
-
-Maintained as a portfolio project by **BenjaminW5**. The original coursework was credited to **翁嘉阳 and 吴代未 (五公里路组)**. This edition adds the CivicLens identity, bilingual documentation, a simplified database-free Flask entry point, navigation compatibility, and landing-page resource fixes. Original individual contributions are not inferred from file ownership.
-
-See [ATTRIBUTION.md](ATTRIBUTION.md) for project origins and third-party components. No blanket license is assigned to the entire inherited codebase; third-party materials retain their original terms.
-
-See [docs/CHANGES.md](docs/CHANGES.md) for the packaging change summary.
